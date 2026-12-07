@@ -1022,13 +1022,13 @@
 
                         <p>${paso.texto}</p>
 
-                        ${paso.imagen ? `
-                            <img
-                                class="sb-ayuda-imagen"
-                                src="${CONFIG.rutaImagenes}${paso.imagen}"
-                                alt="Captura de ${paso.titulo}"
-                            >
-                        ` : ""}
+                      ${imagenTutorial ? `
+    <img
+        class="sb-ayuda-imagen"
+        src="${CONFIG.rutaImagenes}${imagenTutorial}"
+        alt="Captura de ${paso.titulo}"
+    >
+` : ""}
 
                     </div>
 
