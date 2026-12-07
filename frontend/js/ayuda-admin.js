@@ -967,6 +967,8 @@
             const porcentaje = ((pasoActual + 1) / total) * 100;
 
             const ultimo = pasoActual === total - 1;
+            const imagenTutorial = paso.imagen ||
+    `admin/${modulo.id}/paso-${pasoActual + 1}.png`;
 
             contenido.innerHTML = `
 
