@@ -816,3 +816,145 @@
     }
 }
 
+
+/* ==================================================
+   MANUALES Y DOCUMENTACIÓN DEL SISTEMA
+   ================================================== */
+
+.sb-manuales {
+    margin-top: 24px;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid var(--ay-borde);
+    border-radius: 14px;
+}
+
+.sb-manuales > .sb-ayuda-titulo {
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.sb-manuales > .sb-ayuda-descripcion {
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+/* DISTRIBUCIÓN DE LOS MANUALES */
+
+.sb-manuales-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+/* TARJETAS DE DOCUMENTOS */
+
+.sb-manual-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    min-width: 0;
+    padding: 16px;
+    background: #f5f9f6;
+    border: 1px solid var(--ay-borde);
+    border-radius: 12px;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.sb-manual-card:hover {
+    border-color: var(--ay-verde);
+    box-shadow: 0 4px 12px #185c3b12;
+}
+
+/* ICONO DEL DOCUMENTO */
+
+.sb-manual-icono {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: #e5efe8;
+    border-radius: 10px;
+    font-size: 25px;
+}
+
+.sb-manual-card h3 {
+    margin: 0;
+    font-size: 17px;
+    color: var(--ay-verde-oscuro);
+}
+
+.sb-manual-card p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #65766b;
+}
+
+/* FORMATO PDF */
+
+.sb-manual-formato {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    background: #fce8e6;
+    color: #a93226;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* BOTONES VER Y DESCARGAR */
+
+.sb-manual-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.sb-manual-acciones .sb-ayuda-btn {
+    flex: 1 1 130px;
+    padding: 10px 12px;
+    font-size: 13px;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 700px) {
+
+    .sb-manuales {
+        padding: 12px;
+        margin-top: 18px;
+    }
+
+    .sb-manuales-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .sb-manual-card {
+        padding: 14px;
+    }
+
+    .sb-manual-acciones .sb-ayuda-btn {
+        flex: 1 1 130px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .sb-manual-acciones {
+        flex-direction: column;
+    }
+
+    .sb-manual-acciones .sb-ayuda-btn {
+        flex: auto;
+        width: 100%;
+    }
+}

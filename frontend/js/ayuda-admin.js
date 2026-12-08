@@ -15,11 +15,25 @@
            CONFIGURACIÓN DE RECURSOS
            ============================================= */
 
-        const CONFIG = {
-            rutaImagenes: "/img/ayuda/",
-            manualPDF: "/manuales/manual-usuario.pdf",
-            manualDisponible: false
-        };
+      
+const CONFIG = {
+    rutaImagenes: "/img/ayuda/",
+    manuales: [
+        {
+            titulo: "Manual de usuario",
+            icono: "📘",
+            descripcion: "Aprende a utilizar los módulos y funciones del sistema.",
+            archivo: "/manuales/manual-usuario.pdf"
+        },
+        {
+            titulo: "Manual de instalación",
+            icono: "📗",
+            descripcion: "Consulta los pasos de instalación, configuración y despliegue del sistema.",
+            archivo: "/manuales/manual-instalacion.pdf"
+        }
+    ]
+};
+
 
         /* =============================================
            GUÍAS DE LOS MÓDULOS
@@ -894,40 +908,69 @@
 
                 ` : ""}
 
-                ${!termino ? `
+                
+${!termino ? `
 
-                    <div class="sb-ayuda-manual">
+    <section class="sb-manuales">
 
-                        <div>
-                            <h3>📘 Manual de usuario</h3>
+        <h3 class="sb-ayuda-titulo">
+            📚 Manuales y documentación
+        </h3>
 
-                            <p>
-                                Consulta la documentación completa
-                                del sistema administrativo.
-                            </p>
-                        </div>
+        <p class="sb-ayuda-descripcion">
+            Consulta o descarga los manuales oficiales
+            del sistema El Sabinal.
+        </p>
 
-                        ${CONFIG.manualDisponible ? `
-                            <a
-                                class="sb-ayuda-btn"
-                                href="${CONFIG.manualPDF}"
-                                download
-                            >
-                                ⬇ Descargar PDF
-                            </a>
-                        ` : `
-                            <button
-                                type="button"
-                                class="sb-ayuda-btn"
-                                disabled
-                            >
-                                PDF próximamente
-                            </button>
-                        `}
+        <div class="sb-manuales-grid">
+
+            ${CONFIG.manuales.map(manual => `
+
+                <article class="sb-manual-card">
+
+                    <span class="sb-manual-icono">
+                        ${manual.icono}
+                    </span>
+
+                    <h3>${manual.titulo}</h3>
+
+                    <p>${manual.descripcion}</p>
+
+                    <span class="sb-manual-formato">
+                        📄 Documento PDF
+                    </span>
+
+                    <div class="sb-manual-acciones">
+
+                        <a
+                            class="sb-ayuda-btn"
+                            href="${manual.archivo}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            👁 Ver manual
+                        </a>
+
+                        <a
+                            class="sb-ayuda-btn sb-ayuda-btn-secundario"
+                            href="${manual.archivo}"
+                            download
+                        >
+                            ⬇ Descargar PDF
+                        </a>
 
                     </div>
 
-                ` : ""}
+                </article>
+
+            `).join("")}
+
+        </div>
+
+    </section>
+
+` : ""}
+
 
             `;
 

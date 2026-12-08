@@ -85,6 +85,26 @@ app.use((req, res, next) => {
 
 app.use('/qrs', express.static(QR_DIR));
 
+// ============================================
+// MANUALES DEL SISTEMA - ACCESO ADMINISTRATIVO
+// ============================================
+
+const MANUALES_DIR = path.join(__dirname, 'manuales');
+
+app.use(
+    '/manuales',
+    requirePanelAuth,
+    (req, res, next) => {
+        aplicarNoCache(res);
+        next();
+    },
+    express.static(MANUALES_DIR, {
+        index: false,
+        fallthrough: false
+    })
+);
+
+
 app.use((req, res, next) => {
     const protegidas = ['/admin.html', '/lector.html'];
 
